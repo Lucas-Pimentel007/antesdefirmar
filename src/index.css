@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0F2A43;
+  --color-navy-deep: #091B2C;
+  --color-teal: #0E7C7B;
+  --color-amber: #F2A900;
+  --color-amber-hover: #DDA000;
+  --color-brick: #C0392B;
+  --color-signal-green: #1E8449;
+  --color-ivory: #F7F3EA;
+  --color-ivory-soft: #EFE9DC;
+  --color-graphite: #2B2B2B;
+
+  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    font-family: var(--font-body);
+    background-color: #F7F3EA;
+    color: #2B2B2B;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth scrollbar hiding for mobile swipe carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

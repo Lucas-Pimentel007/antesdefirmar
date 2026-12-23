@@ -1,0 +1,6 @@
+{
+  "name": "Detector de Fallas Ocultas — Antes de Firmar",
+  "description": "60 fichas visuales para revisar una casa o apartamento usado antes de firmar la compra en Colombia, Perú y Chile. Pago único US$ 9.90 con 6 bonos incluidos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
