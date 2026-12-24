@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Black"), local("Arial Bold"), local("Arial");
+  size-adjust: 100%;
+  ascent-override: 93%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 103%;
+  ascent-override: 96%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
 @theme {
   --color-navy: #0F2A43;
   --color-navy-deep: #091B2C;
@@ -12,8 +30,8 @@
   --color-ivory-soft: #EFE9DC;
   --color-graphite: #2B2B2B;
 
-  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
-  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Archivo", "Archivo Fallback", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", "DM Sans Fallback", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {

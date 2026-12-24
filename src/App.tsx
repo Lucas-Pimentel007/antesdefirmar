@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Check, FileCheck2, Lock } from 'lucide-react';
 import {
   BONUSES,
@@ -10,11 +11,20 @@ import {
   type TrafficLevel,
 } from './data/productData';
 import { CheckoutButton } from './components/CheckoutButton';
-import { PreviewCarousel } from './components/PreviewCarousel';
-import { FaqAccordion } from './components/FaqAccordion';
 import { SafeImage } from './components/SafeImage';
-import { TestimonialsSection } from './components/TestimonialsSection';
-import { SuperBonusSection } from './components/SuperBonusSection';
+
+const PreviewCarousel = lazy(() =>
+  import('./components/PreviewCarousel').then((m) => ({ default: m.PreviewCarousel }))
+);
+const SuperBonusSection = lazy(() =>
+  import('./components/SuperBonusSection').then((m) => ({ default: m.SuperBonusSection }))
+);
+const TestimonialsSection = lazy(() =>
+  import('./components/TestimonialsSection').then((m) => ({ default: m.TestimonialsSection }))
+);
+const FaqAccordion = lazy(() =>
+  import('./components/FaqAccordion').then((m) => ({ default: m.FaqAccordion }))
+);
 
 function getDotColor(level: TrafficLevel) {
   if (level === 'rojo') return 'bg-[#C0392B]';
@@ -41,7 +51,7 @@ export default function App() {
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#F7F3EA] text-[#2B2B2B]">
       {/* 1. Faixa vermelha de urgência (sem preço) */}
-      <div className="w-full bg-[#C0392B] px-4 py-2 text-center text-white">
+      <div className="flex min-h-[36px] w-full items-center justify-center bg-[#C0392B] px-4 py-2 text-center text-white">
         <p className="font-display text-xs font-extrabold uppercase tracking-[0.08em] sm:text-sm">
           Oferta por tiempo limitado
         </p>
@@ -61,12 +71,16 @@ export default function App() {
               <span className="text-[#F2A900]">Revísalo antes de firmar.</span>
             </h1>
 
-            <div className="my-5 w-full max-w-[330px] sm:my-6 sm:max-w-[400px]">
+            <div className="my-5 aspect-square w-full max-w-[330px] sm:my-6 sm:max-w-[400px]">
               <SafeImage
                 src={IMAGES.heroMockup}
                 alt="Mockup principal de Detector de Fallas Ocultas"
+                width={760}
+                height={760}
                 loading="eager"
-                className="mx-auto h-auto w-full object-contain drop-shadow-[0_20px_32px_rgba(0,0,0,0.42)]"
+                decoding="sync"
+                fetchPriority="high"
+                className="mx-auto h-full w-full object-contain drop-shadow-[0_20px_32px_rgba(0,0,0,0.42)]"
                 fallbackLabel="Detector de Fallas Ocultas — 60 fichas visuales"
                 fallbackClassName="aspect-square w-full bg-[#173A5B] text-white/80"
               />
@@ -139,14 +153,17 @@ export default function App() {
         <section className="border-y border-[#0F2A43]/10 bg-white px-4 py-10 sm:py-14">
           <div className="mx-auto grid max-w-4xl items-center gap-7 md:grid-cols-12 md:gap-10">
             <div className="md:col-span-5">
-              <div className="overflow-hidden rounded-xl border border-[#0F2A43]/12 bg-[#F7F3EA]">
+              <div className="aspect-[3/4] overflow-hidden rounded-xl border border-[#0F2A43]/12 bg-[#F7F3EA]">
                 <SafeImage
                   src={IMAGES.manHoldingGuide}
                   alt="Comprador sosteniendo la guía visual Detector de Fallas Ocultas"
-                  loading="eager"
-                  className="h-auto w-full object-cover"
+                  width={900}
+                  height={1200}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[3/4] h-full w-full object-cover"
                   fallbackLabel="Guía visual en mano"
-                  fallbackClassName="aspect-[4/5] w-full bg-[#EFE9DC]"
+                  fallbackClassName="aspect-[3/4] w-full bg-[#EFE9DC]"
                 />
               </div>
             </div>
@@ -177,7 +194,9 @@ export default function App() {
           <h2 className="mb-5 px-4 text-center font-display text-[clamp(1.4rem,3.2vw,1.95rem)] font-black uppercase leading-tight text-[#0F2A43]">
             Míralas por dentro
           </h2>
-          <PreviewCarousel />
+          <Suspense fallback={<div className="h-[389px] w-full" aria-hidden="true" />}>
+            <PreviewCarousel />
+          </Suspense>
         </section>
 
         {/* 6. 6 bônus: capa grande + nome + 1 frase curta cada. Sem preço */}
@@ -197,6 +216,10 @@ export default function App() {
                     <SafeImage
                       src={bonus.cover}
                       alt={`Portada del bono ${bonus.number}: ${bonus.title}`}
+                      width={640}
+                      height={640}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-contain drop-shadow-[0_12px_18px_rgba(15,42,67,0.2)]"
                       fallbackLabel={bonus.title}
                       fallbackClassName="h-full w-full bg-[#EFE9DC]"
@@ -218,21 +241,29 @@ export default function App() {
         </section>
 
         {/* Super Bono Premium — logo após os 6 bônus e antes dos depoimentos */}
-        <SuperBonusSection />
+        <Suspense fallback={<div className="min-h-[680px] w-full bg-[#0F2A43]" aria-hidden="true" />}>
+          <SuperBonusSection />
+        </Suspense>
 
         {/* Depoimentos — imediatamente antes do card da oferta */}
-        <TestimonialsSection />
+        <Suspense fallback={<div className="min-h-[480px] w-full bg-[#EFE9DC]" aria-hidden="true" />}>
+          <TestimonialsSection />
+        </Suspense>
 
         {/* 7. Card da oferta: lista completa + US$ 9.90 só aqui + botão "QUIERO ACCESO INMEDIATO" */}
         <section id="oferta" className="scroll-mt-4 bg-[#0F2A43] px-4 py-12 text-white sm:py-16">
           <div className="mx-auto max-w-xl">
-            <div className="mb-6 text-center">
+            <div className="mx-auto mb-6 aspect-square w-full max-w-[440px] text-center">
               <SafeImage
                 src={IMAGES.secondaryMockup}
                 alt="Paquete completo Detector de Fallas Ocultas y 6 bonos"
-                className="mx-auto h-auto w-full max-w-[440px] object-contain drop-shadow-[0_20px_32px_rgba(0,0,0,0.45)]"
+                width={800}
+                height={800}
+                loading="lazy"
+                decoding="async"
+                className="mx-auto h-full w-full object-contain drop-shadow-[0_20px_32px_rgba(0,0,0,0.45)]"
                 fallbackLabel="60 Fichas Visuales + 6 Bonos"
-                fallbackClassName="mx-auto aspect-[16/9] max-w-[440px] bg-[#173A5B] text-white/80"
+                fallbackClassName="mx-auto aspect-square max-w-[440px] bg-[#173A5B] text-white/80"
               />
             </div>
 
@@ -241,6 +272,10 @@ export default function App() {
                 <SafeImage
                   src={IMAGES.offerCardIcon}
                   alt=""
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  decoding="async"
                   className="h-6 w-6 shrink-0 object-contain"
                   fallbackClassName="hidden"
                 />
@@ -313,6 +348,10 @@ export default function App() {
             <SafeImage
               src={IMAGES.guaranteeSeal}
               alt="Sello de garantía de 7 días Hotmart"
+              width={264}
+              height={264}
+              loading="lazy"
+              decoding="async"
               className="h-28 w-28 shrink-0 object-contain sm:h-32 sm:w-32"
               fallbackLabel="Garantía 7 días"
               fallbackClassName="h-28 w-28 bg-[#EFE9DC]"
@@ -331,7 +370,9 @@ export default function App() {
             <h2 className="mb-6 text-center font-display text-[clamp(1.45rem,3.4vw,2rem)] font-black uppercase leading-tight text-[#0F2A43]">
               Preguntas frecuentes
             </h2>
-            <FaqAccordion />
+            <Suspense fallback={<div className="min-h-[320px] w-full" aria-hidden="true" />}>
+              <FaqAccordion />
+            </Suspense>
           </div>
         </section>
 

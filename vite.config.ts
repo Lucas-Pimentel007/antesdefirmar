@@ -30,6 +30,30 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'preload-primary-fonts',
+        apply: 'build',
+        transformIndexHtml: {
+          order: 'post',
+          handler(html, ctx) {
+            const bundle = ctx.bundle;
+            if (!bundle) return html;
+            const preloadTags: string[] = [];
+            for (const fileName of Object.keys(bundle)) {
+              if (
+                fileName.endsWith('.woff2') &&
+                fileName.includes('archivo-latin-900-normal')
+              ) {
+                preloadTags.push(
+                  `<link rel="preload" as="font" type="font/woff2" crossorigin href="/${fileName}" />`
+                );
+              }
+            }
+            if (preloadTags.length === 0) return html;
+            return html.replace('</head>', `    ${preloadTags.join('\n    ')}\n  </head>`);
+          },
+        },
+      },
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
@@ -40,6 +64,13 @@ export default defineConfig(() => {
       dedupe: ['react', 'react-dom'],
       alias: {
         '@': path.resolve(configDir, '.'),
+      },
+    },
+    build: {
+      target: 'es2022',
+      cssMinify: true,
+      modulePreload: {
+        polyfill: false,
       },
     },
     server: {

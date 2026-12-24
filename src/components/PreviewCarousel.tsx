@@ -70,10 +70,13 @@ export function PreviewCarousel() {
       <SafeImage
         src={card.src}
         alt={`Vista previa ficha ${card.index} — ${card.category}`}
-        loading="eager"
-        className="aspect-[3/4] w-full object-cover"
+        width={620}
+        height={876}
+        loading="lazy"
+        decoding="async"
+        className="aspect-[620/876] w-full object-cover"
         fallbackLabel={`Ficha ${card.index}`}
-        fallbackClassName="aspect-[3/4] w-full bg-[#EFE9DC]"
+        fallbackClassName="aspect-[620/876] w-full bg-[#EFE9DC]"
       />
     </button>
   );
@@ -118,7 +121,7 @@ export function PreviewCarousel() {
                 type="button"
                 onClick={() => setLightboxCard(null)}
                 aria-label="Cerrar vista ampliada"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-[#0F2A43] hover:bg-[#EFE9DC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7C7B]"
+                className="flex h-12 w-12 items-center justify-center rounded-lg text-[#0F2A43] hover:bg-[#EFE9DC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7C7B]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -128,7 +131,10 @@ export function PreviewCarousel() {
               <SafeImage
                 src={lightboxCard.src}
                 alt={`Ficha ampliada ${lightboxCard.index}`}
+                width={620}
+                height={876}
                 loading="eager"
+                decoding="sync"
                 className="mx-auto max-h-[68vh] w-auto rounded-lg object-contain shadow-sm"
                 fallbackLabel={`Ficha ${lightboxCard.index}`}
               />

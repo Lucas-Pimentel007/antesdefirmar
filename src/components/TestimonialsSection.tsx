@@ -52,17 +52,20 @@ export function TestimonialsSection() {
                 <SafeImage
                   src={item.src}
                   alt={item.alt}
-                  loading="eager"
-                  className="h-[360px] w-full rounded-xl bg-transparent object-contain drop-shadow-[0_10px_20px_rgba(15,42,67,0.16)]"
+                  width={640}
+                  height={1138}
+                  loading="lazy"
+                  decoding="async"
+                  className="mx-auto h-[520px] w-auto max-w-full rounded-xl bg-transparent object-contain drop-shadow-[0_10px_20px_rgba(15,42,67,0.16)]"
                   fallbackLabel={item.alt}
-                  fallbackClassName="h-[360px] w-full rounded-xl bg-[#F7F3EA]"
+                  fallbackClassName="aspect-[640/1138] h-[520px] w-auto rounded-xl bg-[#F7F3EA]"
                 />
               </div>
             ))}
           </div>
 
           <div
-            className="mt-4 flex items-center justify-center gap-2"
+            className="mt-2 flex items-center justify-center gap-0.5"
             role="tablist"
             aria-label="Seleccionar testimonio"
           >
@@ -74,12 +77,16 @@ export function TestimonialsSection() {
                 aria-selected={idx === activeIndex}
                 aria-label={`Ver testimonio ${item.index}`}
                 onClick={() => scrollToSlide(idx)}
-                className={`h-2.5 rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7C7B] ${
-                  idx === activeIndex
-                    ? 'w-7 bg-[#0E7C7B]'
-                    : 'w-2.5 bg-[#0F2A43]/25 hover:bg-[#0F2A43]/45'
-                }`}
-              />
+                className="flex min-h-[48px] min-w-[48px] items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7C7B]"
+              >
+                <span
+                  className={`block h-2.5 rounded-full transition-all duration-200 ${
+                    idx === activeIndex
+                      ? 'w-7 bg-[#0E7C7B]'
+                      : 'w-2.5 bg-[#0F2A43]/25 hover:bg-[#0F2A43]/45'
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>
@@ -91,10 +98,13 @@ export function TestimonialsSection() {
               <SafeImage
                 src={item.src}
                 alt={item.alt}
+                width={640}
+                height={1138}
                 loading="lazy"
-                className="h-[360px] w-full rounded-xl bg-transparent object-contain drop-shadow-[0_10px_20px_rgba(15,42,67,0.16)] lg:h-[400px]"
+                decoding="async"
+                className="mx-auto h-[500px] w-auto max-w-full rounded-xl bg-transparent object-contain drop-shadow-[0_10px_20px_rgba(15,42,67,0.16)] lg:h-[560px]"
                 fallbackLabel={item.alt}
-                fallbackClassName="h-[360px] w-full rounded-xl bg-[#F7F3EA]"
+                fallbackClassName="aspect-[640/1138] h-[500px] w-auto rounded-xl bg-[#F7F3EA]"
               />
             </div>
           ))}

@@ -23,14 +23,17 @@ export function SuperBonusSection() {
         </p>
 
         {/* Mockup grande e centralizado, fundo transparente, maior que as capas dos bônus comuns */}
-        <div className="mx-auto my-7 flex w-full max-w-[460px] items-center justify-center sm:my-8 sm:max-w-[540px]">
+        <div className="mx-auto my-7 flex aspect-square w-full max-w-[460px] items-center justify-center sm:my-8 sm:max-w-[540px]">
           <SafeImage
             src={IMAGES.superBonusMockup}
             alt="Mockup del Super Bono Premium: Atlas Comparativo de Señales Parecidas"
-            loading="eager"
-            className="mx-auto h-auto max-h-[420px] w-full bg-transparent object-contain drop-shadow-[0_22px_34px_rgba(0,0,0,0.48)] sm:max-h-[480px]"
+            width={840}
+            height={840}
+            loading="lazy"
+            decoding="async"
+            className="mx-auto h-full w-full bg-transparent object-contain drop-shadow-[0_22px_34px_rgba(0,0,0,0.48)]"
             fallbackLabel="Atlas Comparativo de Señales Parecidas"
-            fallbackClassName="h-[320px] w-full rounded-xl bg-[#0F2A43]/60 text-white/80"
+            fallbackClassName="aspect-square w-full rounded-xl bg-[#0F2A43]/60 text-white/80"
           />
         </div>
 

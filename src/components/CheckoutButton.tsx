@@ -8,6 +8,7 @@ interface CheckoutButtonProps {
   size?: 'md' | 'lg';
   className?: string;
   hrefOverride?: string;
+  eagerIcon?: boolean;
 }
 
 export function CheckoutButton({
@@ -16,6 +17,7 @@ export function CheckoutButton({
   size = 'lg',
   className = '',
   hrefOverride,
+  eagerIcon = false,
 }: CheckoutButtonProps) {
   const [iconFailed, setIconFailed] = useState(false);
   const isInternalAnchor = Boolean(hrefOverride && hrefOverride.startsWith('#'));
@@ -27,7 +29,7 @@ export function CheckoutButton({
 
   const sizeClasses =
     size === 'md'
-      ? 'px-5 py-3 text-sm min-h-[44px]'
+      ? 'px-5 py-3 text-sm min-h-[48px]'
       : 'px-6 py-4 text-base sm:text-[17px] min-h-[54px]';
 
   return (
@@ -47,6 +49,10 @@ export function CheckoutButton({
           src={IMAGES.cartButtonIcon}
           alt=""
           aria-hidden="true"
+          width={20}
+          height={20}
+          loading={eagerIcon ? 'eager' : 'lazy'}
+          decoding={eagerIcon ? 'sync' : 'async'}
           referrerPolicy="no-referrer"
           onError={() => setIconFailed(true)}
           className="h-5 w-5 shrink-0 object-contain transition-transform duration-150 group-hover:scale-105"

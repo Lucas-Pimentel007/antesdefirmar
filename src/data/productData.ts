@@ -6,15 +6,15 @@ export const PRICE_DISPLAY = 'US$ 9.90';
 export const REFERENCE_VALUE = 'US$ 82';
 
 export const IMAGES = {
-  heroMockup: 'https://i.ibb.co/FL3Hjfxf/FILE-7.webp',
-  secondaryMockup: 'https://i.ibb.co/rRhmQTDN/FILE-8.webp',
-  manHoldingGuide: 'https://i.ibb.co/20dG6V9H/FILE-10.webp',
-  guaranteeSeal: 'https://i.ibb.co/0p8r7p6x/FILE-9.webp',
+  heroMockup: '/images/file-7.webp',
+  secondaryMockup: '/images/file-8.webp',
+  manHoldingGuide: '/images/file-10.webp',
+  guaranteeSeal: '/images/file-9.webp',
   avatars: 'https://i.ibb.co/qY0QBXq0/FILE.webp',
   downloadFolderIcon: 'https://i.ibb.co/Q7wj3Wbn/PASTA-DOWLOAD.webp',
-  offerCardIcon: 'https://i.ibb.co/z3Ff7hD/CART-O-VERMELHO-COM-ESTRELA.webp',
-  cartButtonIcon: 'https://i.ibb.co/Ld0rs60B/i-ICONE-COMPRA.webp',
-  superBonusMockup: 'https://i.ibb.co/LdwDLWvy/FILE-11.webp',
+  offerCardIcon: '/images/card-icon.webp',
+  cartButtonIcon: '/images/cart-icon.webp',
+  superBonusMockup: '/images/file-11.webp',
 } as const;
 
 export function buildCheckoutUrl(): string {
@@ -79,43 +79,43 @@ export interface PreviewCard {
 export const PREVIEW_CARDS: PreviewCard[] = [
   {
     index: 1,
-    src: 'https://i.ibb.co/SD0s19h4/Detector-de-Fallas-Ocultas-01-20-compressed-page-0002.jpg',
+    src: '/images/ficha-1.webp',
     caption: 'Semáforo visual de lectura rápida.',
     category: 'Inicio rápido',
   },
   {
     index: 2,
-    src: 'https://i.ibb.co/2Y0wy7W7/Detector-de-Fallas-Ocultas-01-20-compressed-page-0003.jpg',
+    src: '/images/ficha-2.webp',
     caption: 'Qué revisar apenas entras.',
     category: 'Recorrido',
   },
   {
     index: 3,
-    src: 'https://i.ibb.co/nsDGG8jp/Detector-de-Fallas-Ocultas-01-20-compressed-page-0004.jpg',
+    src: '/images/ficha-3.webp',
     caption: 'Fisura superficial vs. grieta.',
     category: 'Grietas',
   },
   {
     index: 4,
-    src: 'https://i.ibb.co/DHMcncb2/Detector-de-Fallas-Ocultas-01-20-compressed-page-0005.jpg',
+    src: '/images/ficha-4.webp',
     caption: 'Retoques recientes de pintura.',
     category: 'Humedad',
   },
   {
     index: 5,
-    src: 'https://i.ibb.co/PZx4vVFw/Detector-de-Fallas-Ocultas-01-20-compressed-page-0006.jpg',
+    src: '/images/ficha-5.webp',
     caption: 'Señales de filtración en techos.',
     category: 'Techo',
   },
   {
     index: 6,
-    src: 'https://i.ibb.co/B2KKvCX9/Detector-de-Fallas-Ocultas-01-20-compressed-page-0007.jpg',
+    src: '/images/ficha-6.webp',
     caption: 'Pruebas de agua sin herramientas.',
     category: 'Agua',
   },
   {
     index: 7,
-    src: 'https://i.ibb.co/tpzdBMQL/Detector-de-Fallas-Ocultas-01-20-compressed-page-0008.jpg',
+    src: '/images/ficha-7.webp',
     caption: 'Cómo documentar antes de negociar.',
     category: 'Negociación',
   },
@@ -135,42 +135,42 @@ export const BONUSES: BonusItem[] = [
     title: 'Checklist Maestro de Visita',
     shortLine: 'Lista rápida por ambiente para marcar desde tu celular.',
     anchorValue: 'US$ 7.90',
-    cover: 'https://i.ibb.co/gK8vYF5/FILE-1.webp',
+    cover: '/images/bonus-1.webp',
   },
   {
     number: '02',
     title: 'Las 12 Preguntas al Vendedor',
     shortLine: 'Preguntas directas para detectar reparaciones ocultas o evasivas.',
     anchorValue: 'US$ 5.90',
-    cover: 'https://i.ibb.co/jk6Y8ZDn/FILE-2.webp',
+    cover: '/images/bonus-2.webp',
   },
   {
     number: '03',
     title: 'Plantilla de Registro de Hallazgos',
     shortLine: 'Ordena fotos, ubicación y nivel de alerta de cada visita.',
     anchorValue: 'US$ 4.90',
-    cover: 'https://i.ibb.co/VWS2JDGv/FILE-3.webp',
+    cover: '/images/bonus-3.webp',
   },
   {
     number: '04',
     title: 'Guía de Negociación con Hallazgos',
     shortLine: 'Cómo pedir ajuste de precio usando evidencias claras.',
     anchorValue: 'US$ 8.90',
-    cover: 'https://i.ibb.co/TDmTt9NL/FILE-4.webp',
+    cover: '/images/bonus-4.webp',
   },
   {
     number: '05',
     title: 'Semáforo de Bolsillo',
     shortLine: 'Resumen visual para clasificar alertas en segundos.',
     anchorValue: 'US$ 3.90',
-    cover: 'https://i.ibb.co/Sw44sjvS/FILE-5.webp',
+    cover: '/images/bonus-5.webp',
   },
   {
     number: '06',
     title: 'Guía de Entrega de Apartamento Nuevo',
     shortLine: 'Revisión clave antes de firmar el acta de obra nueva.',
     anchorValue: 'US$ 6.90',
-    cover: 'https://i.ibb.co/9k81pSt8/FILE-6.webp',
+    cover: '/images/bonus-6.webp',
   },
 ];
 
@@ -218,22 +218,22 @@ export interface TestimonialImage {
 export const TESTIMONIALS: TestimonialImage[] = [
   {
     index: 1,
-    src: 'https://i.ibb.co/Rkn4ZLPM/4.png',
+    src: '/images/test-1.webp',
     alt: 'Testimonio ilustrativo 1 sobre el uso de las 60 fichas visuales',
   },
   {
     index: 2,
-    src: 'https://i.ibb.co/BHPKSHZG/2.png',
+    src: '/images/test-2.webp',
     alt: 'Testimonio ilustrativo 2 sobre el uso de las 60 fichas visuales',
   },
   {
     index: 3,
-    src: 'https://i.ibb.co/fzHgWTQs/3.png',
+    src: '/images/test-3.webp',
     alt: 'Testimonio ilustrativo 3 sobre el uso de las 60 fichas visuales',
   },
   {
     index: 4,
-    src: 'https://i.ibb.co/1JpwFWXq/1.png',
+    src: '/images/test-4.webp',
     alt: 'Testimonio ilustrativo 4 sobre el uso de las 60 fichas visuales',
   },
 ];
